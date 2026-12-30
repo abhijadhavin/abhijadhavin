@@ -1,1 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abhijeet Jadhav</title>
+<meta name="claude:search" content="Personal portfolio website of a full-stack developer and technical lead, built as an interactive 3D town. Each building is a project; visitors drag to turn the island, click a building, or scroll to fly between them, then read career history, skills and contact links. Bold marigold, teal, plum and magenta look. Also known as a 3D portfolio, developer site or online resume.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,300..800&display=swap">
+<style>
+:root{color-scheme:light;--gold:#fab526;--plum:#35143f;--pink:#d3175a;--teal:#0a6f6b;--mint:#c9efe2;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--gold);color:var(--plum);font:400 17px/1.55 "Anek Devanagari","Mukta",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:750;font-stretch:118%;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:6px 22px 3px;border:0;border-radius:6px;background:var(--plum);color:#fff;font:650 17px/1.2 inherit;font-family:inherit;font-weight:650;font-size:17px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pink)}
+.btn.alt{background:#fff;color:var(--plum)}.btn.alt:hover{background:var(--mint)}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.in{max-width:1240px;margin:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:absolute;z-index:5;inset:0 0 auto;padding:18px max(5vw,20px);display:flex;justify-content:flex-end;gap:clamp(16px,3vw,36px);font-weight:600}
+header a{text-decoration:none;padding:10px 0;min-height:44px}header a:hover{text-decoration:underline}
+#tour{position:relative;touch-action:pan-y;cursor:grab}
+#tour.drag{cursor:grabbing;user-select:none}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#fab526 35%,#ffcf5e)}
+#stage canvas{display:block;width:100%;height:100%}
+#tags button{position:absolute;left:0;top:0;border:0;border-radius:4px;background:#fff;color:var(--plum);font:600 15px/1 "Anek Devanagari",sans-serif;padding:10px 10px 7px;cursor:pointer;white-space:nowrap;will-change:transform}
+#tags button:hover{background:var(--pink);color:#fff}
+#tags button::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:16px;background:#fff}
+#stops{position:relative;margin-top:-100vh;margin-top:-100svh}
+#stops>*{min-height:100vh;min-height:100svh;padding:88px max(5vw,20px) 40px;display:flex;align-items:center}
+#stops>*>div{width:100%;max-width:1240px;margin:auto}
+#hero h1{font-size:clamp(44px,6.6vw,92px);max-width:6ch;font-weight:800;line-height:.95}
+#hero p{font-size:clamp(18px,1.6vw,21px);max-width:31ch;margin:22px 0 26px}
+#hero nav{display:flex;flex-wrap:wrap;gap:12px}
+#hint{font-size:15px;margin-top:22px!important;font-weight:500}
+.stop article{width:min(440px,100%);background:#fff;padding:30px 30px 26px;border-radius:8px;cursor:auto}
+.stop h2{font-size:clamp(29px,2.9vw,40px)}
+.stop p{margin-top:14px}
+.stop dl{margin:20px 0 0;padding-top:16px;border-top:2px solid var(--gold);display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:16px}
+.stop dt{font-weight:650}.stop dd{margin:0}
+@media(max-width:760px){
+ header{justify-content:flex-start}
+ #stops>*>div{margin:0 auto}
+ #hero{align-items:flex-start}
+ #hero p{margin:14px 0 18px;max-width:36ch}
+ #hint{display:none}
+ .stop{align-items:flex-end!important;padding-bottom:18px!important}
+ .stop article{padding:20px 20px 16px;width:100%}
+ .stop p{margin-top:8px;font-size:16px;line-height:1.45}.stop dl{margin-top:12px;padding-top:10px;font-size:15px}
+ #tags button{font-size:13px;padding:8px 8px 5px}
+}
+</style>
+<header><a href="#work">Work</a><a href="#career">Career</a><a href="#skills">Skills</a><a href="#contact">Contact</a></header>
+<main>
+<div id="tour">
+  <div id="stage"><div id="tags"></div></div>
+  <div id="stops">
+    <section id="hero"><div>
+      <h1>Abhijeet Jadhav</h1>
+      <p>Full-stack developer and technical lead in Pune, India. For 18+ years I’ve built, rescued and shipped web systems. This is the town they live in.</p>
+      <nav aria-label="Start"><a class="btn" href="#work">See the work</a><a class="btn alt" href="#contact">Get in touch</a></nav>
+      <p id="hint">Drag to turn the island. Click a building to visit it.</p>
+    </div></section>
+    <div id="work" class="stop"><div><article id="logiic">
+      <h2>Logiic energy retail CRM</h2>
+      <p>The CRM behind electricity and gas sales in Australia. I build the part that takes a signed customer, checks every detail and hands the application to the retailer in the format it accepts.</p>
+      <dl><dt>Validates</dt><dd>NMI and MIRN, transfers, offers, product codes, solar feed-in</dd><dt>Connects to</dt><dd>AEMO meter discovery, retailer uploads</dd><dt>Also runs</dt><dd>Bulk imports, win-back email campaigns</dd><dt>Built with</dt><dd>PHP, CodeIgniter 3, MySQL, REST APIs</dd></dl>
+    </article></div></div>
+    <div class="stop"><div><article id="flex">
+      <h2>Flex telecom billing</h2>
+      <p>A billing system for Australian telecom, with an online login where customers reach their own account. It is an older application, and I’m moving it to PHP 8.3 piece by piece.</p>
+      <dl><dt>Code</dt><dd>Return types, dynamic properties, class signatures</dd><dt>Database</dt><dd>View permissions, strict mode</dd><dt>Built with</dt><dd>PHP 8.3, MySQL, JavaScript</dd><dt>Live at</dt><dd><a href="https://ibb.billingsite.com.au">ibb.billingsite.com.au</a></dd></dl>
+    </article></div></div>
+    <div class="stop"><div><article id="voxel">
+      <h2>VOXEL voice assistant</h2>
+      <p>A voice assistant that runs on your own machine. It listens, thinks with a local language model and speaks back, streaming the reply as it is written.</p>
+      <dl><dt>Runs on</dt><dd>Ollama, faster-whisper, edge-tts</dd><dt>Built with</dt><dd>FastAPI, React, MongoDB, Docker, Nginx</dd></dl>
+    </article></div></div>
+    <div class="stop"><div><article id="agents">
+      <h2>Job-finding agents</h2>
+      <p>A team of small AI agents that finds freelance work. Each one extends the same base agent. When Upwork shut its public feeds, I added a way to paste jobs in by hand.</p>
+      <dl><dt>Pattern</dt><dd>Multi-agent, fully async</dd><dt>Built with</dt><dd>FastAPI, Ollama, MongoDB</dd></dl>
+    </article></div></div>
+    <div class="stop"><div><article id="review">
+      <h2>AI code reviewer</h2>
+      <p>It reads a Git diff, asks a local coding model what looks wrong and posts the answer as comments on the GitHub pull request. The model runs locally through Ollama.</p>
+      <dl><dt>Output</dt><dd>Structured JSON, terminal view, PR comments</dd><dt>Built with</dt><dd>Python, Ollama, Qwen Coder, GitHub</dd></dl>
+    </article></div></div>
+    <div class="stop"><div><article id="ads">
+      <h2>Ad and video studio</h2>
+      <p>A SaaS product in development that generates Facebook ads, plus a companion Python tool that produces vertical videos with an AI voice-over.</p>
+      <dl><dt>Output</dt><dd>1080 × 1920 MP4</dd><dt>Built with</dt><dd>FastAPI, React, MongoDB, FFmpeg, edge-tts</dd></dl>
+    </article></div></div>
+    <div class="stop"><div><article id="hrms">
+      <h2>HR system redesign</h2>
+      <p>The plan for moving a company’s HR platform off Knack and onto its own code. Nine user roles, recruitment and candidate modules, and a strategy for migrating the data.</p>
+      <dl><dt>Stage</dt><dd>Scoped and documented</dd><dt>Target</dt><dd>FastAPI and MySQL</dd></dl>
+    </article></div></div>
+  </div>
+</div>
 
+<style>
+#also{background:var(--pink);color:#fff}
+#also ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}
+#also h3{font-size:23px;margin-bottom:6px}
+</style>
+<section id="also" class="band"><div class="in">
+  <h2>Smaller tools along the way</h2>
+  <ul>
+    <li><h3>Lead Desk</h3><p>Paste a job post, get a tailored freelance proposal. One HTML file, using the Anthropic API.</p></li>
+    <li><h3>Lead import automation</h3><p>Brings sales leads in on its own and emails the team when something fails.</p></li>
+    <li><h3>Review routing</h3><p>Sends each customer to the right review platform.</p></li>
+    <li><h3>Email queue and validation</h3><p>Queued sending through Mailgun and PHPMailer, with checked addresses cached until they expire.</p></li>
+    <li><h3>Energy sign-up checks</h3><p>Retailer credit checks and one-time SMS codes that confirm a customer’s phone number.</p></li>
+    <li><h3>Git workflow guide</h3><p>The standard operating procedure my development team works from.</p></li>
+  </ul>
+</div></section>
+
+<style>
+#career{background:#fff}
+#career ol{list-style:none;margin:40px 0 0;padding:0}
+#career li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 48px;padding:24px 0;border-top:2px solid var(--plum)}
+#career h3{font-size:24px}#career li p{margin-top:6px}
+.bar{height:44px;background:var(--mint);position:relative;border-radius:4px;align-self:center}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:4px}
+.bar b{position:absolute;top:100%;font-weight:500;font-size:15px;white-space:nowrap;margin-top:4px}
+@media(max-width:760px){#career li{grid-template-columns:minmax(0,1fr);padding-bottom:44px}.bar{height:26px;width:100%}}
+</style>
+<section id="career" class="band"><div class="in">
+  <h2>Eleven years as a technical lead</h2>
+  <ol id="jobs"></ol>
+  <p style="margin-top:20px"><strong>M.Sc. Computer Science</strong>, Pune University, 2006</p>
+</div></section>
+
+<style>
+#skills{background:var(--teal);color:#fff}
+#skills dl{margin:40px 0 0;display:grid;gap:26px}
+#skills dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4px 40px;align-items:baseline}
+#skills dt{font-weight:600;color:var(--mint)}
+#skills dd{margin:0;font-size:clamp(22px,2.7vw,34px);line-height:1.22;font-weight:600;font-stretch:108%}
+@media(max-width:760px){#skills dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="skills" class="band"><div class="in">
+  <h2>What I build with</h2>
+  <dl>
+    <div><dt>Back end</dt><dd>PHP, Laravel, CodeIgniter, Python, FastAPI, Node.js, Express</dd></div>
+    <div><dt>Front end</dt><dd>React, Vue.js, JavaScript, jQuery</dd></div>
+    <div><dt>Data</dt><dd>MySQL, PostgreSQL, MongoDB, SQL Server</dd></div>
+    <div><dt>AI</dt><dd>Ollama, Anthropic API, Whisper speech-to-text, multi-agent systems</dd></div>
+    <div><dt>Cloud and servers</dt><dd>AWS (EC2, RDS, S3, Route 53), Docker, Nginx, Linux</dd></div>
+    <div><dt>E-commerce</dt><dd>Magento builds, extensions and migrations</dd></div>
+    <div><dt>As a lead</dt><dd>Architecture, estimation, code standards, mentoring, production support</dd></div>
+  </dl>
+</div></section>
+
+<style>
+#contact{background:var(--plum);color:#fff}
+#contact h2{font-size:clamp(38px,6vw,76px);max-width:14ch}
+#contact p{margin:20px 0 30px;font-size:19px;max-width:48ch}
+#mail{display:block;font-size:clamp(21px,3.4vw,40px);font-weight:650;font-stretch:108%;color:var(--gold);margin-bottom:26px;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+#contact .btn{background:var(--gold);color:var(--plum)}#contact .btn:hover{background:#fff}
+footer{background:var(--plum);color:#fff;padding:0 max(5vw,20px) 32px;font-size:15px}
+footer div{border-top:1px solid #8a6a94;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+</style>
+<section id="contact" class="band"><div class="in">
+  <h2><span lang="mr">नमस्कार</span>. Let’s build something.</h2>
+  <p>I’m open to full-stack and technical lead roles with teams anywhere in the world, and to freelance projects. I work in English, Hindi and Marathi.</p>
+  <a id="mail" href="mailto:abhijadhavin@gmail.com">abhijadhavin@gmail.com</a>
+  <div class="acts"><button class="btn" id="copy" type="button">Copy email address</button><a class="btn" href="https://www.linkedin.com/in/abhijadhavin">LinkedIn profile</a></div>
+</div></section>
+</main>
+<footer><div class="in"><span>Abhijeet Jadhav, Pune, India</span><a href="#hero">Back to the island</a></div></footer>
+
+<script>
+{
+const jobs=[
+ [2015.1,2026.95,'Teleminds Infotech','Technical Lead, System and Application Development','Feb 2015 to 2026','Led Node.js, Vue.js, PHP and FastAPI delivery, set the team’s coding standards and ran the AWS infrastructure. Supported an in-house CRM for telecom billing and sales.'],
+ [2012.9,2015.1,'Aptara New Media','Senior Software Developer','Dec 2012 to Jan 2015','Custom Magento modules, store migrations and AWS deployments.'],
+ [2011.35,2012.9,'Zeon Solutions','Software Engineer','May 2011 to Nov 2012','PHP applications and Magento migrations, working directly with clients on requirements.'],
+ [2008.85,2011.25,'Benchmark IT Solutions','Software Engineer','Nov 2008 to Mar 2011','Tuned SQL Server full-text search to answer in under a second and built web traffic reports.'],
+ [2007.7,2008.85,'Ashore System','First development role','Sep 2007 to 2008','']];
+const A=2007.5,B=2027;
+document.getElementById('jobs').innerHTML=jobs.map(([s,e,c,t,d,x])=>{const l=(s-A)/(B-A)*100,w=(e-s)/(B-A)*100;
+ return `<li><div><h3>${c}</h3><p><strong>${t}</strong></p>${x?`<p>${x}</p>`:''}</div><div class="bar"><i style="left:${l}%;width:${w}%"></i><b style="${l>50?`right:${100-l-w}%`:`left:${l}%`}">${d}</b></div></li>`}).join('');
+const cp=document.getElementById('copy');
+cp.onclick=async()=>{try{await navigator.clipboard.writeText('abhijadhavin@gmail.com');cp.textContent='Email address copied'}catch{cp.textContent='Select the address above to copy it'}setTimeout(()=>cp.textContent='Copy email address',2500)};
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// The 3D town. If WebGL is missing the page still reads as a normal site.
+try{
+const T=THREE,stage=document.getElementById('stage'),tour=document.getElementById('tour'),tagBox=document.getElementById('tags');
+const secs=[...document.getElementById('stops').children];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=8,N=7,C={gold:'#fab526',plum:'#35143f',pink:'#e01f64',white:'#ffffff',teal:'#0f8a83',deep:'#0a6f6b',mint:'#bdeedd',orange:'#f57c1f',brick:'#e2572f'};
+const names=['Logiic CRM','Flex billing','VOXEL','Job agents','Code reviewer','Ad studio','HR system'];
+
+const ren=new T.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=T.sRGBEncoding;
+ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+ren.domElement.setAttribute('role','img');ren.domElement.setAttribute('aria-label','A 3D island town with one building for each project, connected by power lines to a central pylon');
+stage.prepend(ren.domElement);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,1,200),isle=new T.Group();scene.add(isle);
+scene.add(new T.HemisphereLight(0xfff4dd,0x7a3a6a,.72));
+const sun=new T.DirectionalLight(0xfff1d6,.85);sun.position.set(-16,26,18);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.04;
+Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:5,far:65});scene.add(sun);
+
+const mats={},mat=c=>mats[c]||(mats[c]=new T.MeshStandardMaterial({color:new T.Color(C[c]||c).convertSRGBToLinear(),roughness:.78,flatShading:false}));
+const add=(g,geo,c,x=0,y=0,z=0)=>{const m=new T.Mesh(geo,mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;g.add(m);return m};
+const box=(g,w,h,d,c,x,y,z)=>add(g,new T.BoxGeometry(w,h,d),c,x,y,z);
+const cyl=(g,a,b,h,c,x,y,z,s=32)=>add(g,new T.CylinderGeometry(a,b,h,s),c,x,y,z);
+const rod=(g,p,q,r,c)=>{const a=new T.Vector3(...p),b=new T.Vector3(...q),m=cyl(g,r,r,a.distanceTo(b),c,0,0,0,6);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.sub(a).normalize());return m};
+const prism=(g,pts,d,c,x,y,z)=>{const s=new T.Shape();pts.forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));const e=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false});e.translate(0,0,-d/2);return add(g,e,c,x,y,z)};
+
+// Island
+cyl(isle,11.6,11.6,.5,'teal',0,-.25,0,72);cyl(isle,11.6,8.6,2.2,'plum',0,-1.6,0,72);cyl(isle,8.6,4,1.8,'pink',0,-3.6,0,72);
+const road=add(isle,new T.RingGeometry(4.35,5.05,72),'mint',0,.015,0);road.rotation.x=-Math.PI/2;road.castShadow=false;
+cyl(isle,2.1,2.3,.35,'white',0,.17,0,48);
+
+const pylon=(g,h,w,c)=>{const n=5,p=(i,sx,sz)=>{const k=w*(1-i/n*.82);return[sx*k,i*h/n,sz*k]};
+ for(let i=0;i<n;i++)for(const[sx,sz,tx,tz]of[[1,1,1,-1],[1,-1,-1,-1],[-1,-1,-1,1],[-1,1,1,1]]){rod(g,p(i,sx,sz),p(i+1,sx,sz),.075,c);rod(g,p(i,sx,sz),p(i+1,tx,tz),.045,c);rod(g,p(i+1,sx,sz),p(i+1,tx,tz),.045,c)}
+ for(const y of[h*.8,h*.98]){box(g,w*3.4,.14,.14,c,0,y,0);box(g,.14,.14,w*3.4,c,0,y,0)}};
+const hub=new T.Group();hub.position.y=.35;isle.add(hub);pylon(hub,8.6,1.05,'white');
+add(hub,new T.SphereGeometry(.34,20,16),'pink',0,8.9,0);
+
+const anim=[],plots=[],tops=[3.9,5,4.4,4.6,4.5,4.9,5.6];
+const build=[
+ g=>{ // meter house
+  box(g,3,2,2.4,'white',-.5,1,0);prism(g,[[-1.8,0],[1.8,0],[0,1.4]],2.8,'pink',-.5,2,0);
+  const s=box(g,1.5,.07,1.9,'plum',.52,2.82,0);s.rotation.z=-.66;
+  box(g,.6,1.1,.08,'deep',-1.3,.55,1.22);box(g,.75,.6,.08,'gold',-.3,1.2,1.22);
+  box(g,1.5,2.2,.5,'plum',1.75,1.1,.95);const d=cyl(g,.58,.58,.1,'white',1.75,1.45,1.23);d.rotation.x=Math.PI/2;
+  const n=new T.Group();n.position.set(1.75,1.45,1.32);g.add(n);box(n,.07,.5,.05,'pink',0,.18,0);box(g,.9,.26,.06,'gold',1.75,.55,1.23);
+  anim.push(t=>n.rotation.z=Math.sin(t*1.3)*.9);cyl(g,.07,.07,3.6,'plum',-.5,2.1,-1.5,8)},
+ g=>{ // speaker
+  box(g,2.6,3.9,2,'plum',0,1.95,0);box(g,2.3,3.6,.1,'white',0,1.95,1.02);
+  for(const[r,y,c]of[[.86,1.25,'pink'],[.5,2.85,'teal']]){const a=add(g,new T.TorusGeometry(r,.12,12,40),'plum',0,y,1.1);const k=cyl(g,r,r*.45,.22,c,0,y,1.08);k.rotation.x=Math.PI/2;const q=add(g,new T.SphereGeometry(r*.35,20,14),'gold',0,y,1.12);anim.push(t=>q.scale.setScalar(1+.18*Math.abs(Math.sin(t*3+y))))}
+  for(let i=0;i<3;i++){const o=add(g,new T.TorusGeometry(1,.045,8,48),'white',0,1.25,1.3);o.castShadow=false;anim.push(t=>{const k=(t*.35+i/3)%1;o.scale.setScalar(.8+k*.75);o.position.z=1.25+k*1.7;o.visible=k<.9})}},
+ g=>{ // agents round a sorting desk
+  cyl(g,1.7,1.8,.5,'white',0,.25,0);cyl(g,.75,.95,2,'plum',0,1.5,0);add(g,new T.SphereGeometry(.8,28,20,0,7,0,1.6),'pink',0,2.5,0);cyl(g,.05,.05,.8,'white',0,3.6,0,8);
+  const o=new T.Group();g.add(o);['gold','mint','orange','white','pink'].forEach((c,i)=>{const b=new T.Group(),a=i/5*Math.PI*2;b.position.set(Math.sin(a)*1.75,1.35,Math.cos(a)*1.75);b.rotation.y=a;o.add(b);
+   box(b,.72,.62,.62,c,0,0,0);box(b,.5,.2,.05,'plum',0,.06,.32);cyl(b,.03,.03,.28,'plum',0,.42,0,6);add(b,new T.SphereGeometry(.08,10,8),'plum',0,.58,0);anim.push(t=>b.position.y=1.35+Math.sin(t*2+i*1.3)*.16)});
+  anim.push(t=>o.rotation.y=t*.35)},
+ g=>{ // diff under a scanner
+  const s=new T.Group();s.rotation.x=-.1;g.add(s);box(s,3,3.7,.22,'white',0,2.15,0);box(s,3,.5,.26,'plum',0,3.85,0);
+  [[1.9,'teal'],[1.2,'plum'],[2.1,'pink'],[1.5,'teal'],[2.2,'teal'],[.9,'plum'],[1.7,'pink']].forEach(([w,c],i)=>box(s,w,.17,.06,c,-1.2+w/2,3.3-i*.39,.13));
+  for(const x of[-1.75,1.75]){box(g,.2,4.3,.5,'plum',x,2.15,.25)}const b=box(g,3.6,.16,.34,'gold',0,2,.45);anim.push(t=>b.position.y=2.1+Math.sin(t*1.1)*1.5);
+  box(g,4,.3,1.6,'deep',0,.15,.1)},
+ g=>{ // vertical video screen
+  box(g,2.5,4.2,.4,'plum',.2,2.4,0);box(g,2.2,3.8,.06,'pink',.2,2.4,.22);const p=prism(g,[[-.45,-.6],[-.45,.6],[.6,0]],.14,'white',.2,2.6,.34);
+  box(g,1.9,.12,.06,'white',.2,.85,.28);const bar=box(g,1,.13,.08,'gold',0,.85,.3);anim.push(t=>{const k=.1+(t*.12%1)*.9;bar.scale.x=1.9*k;bar.position.x=.2-.95+.95*k;p.scale.setScalar(1+.05*Math.sin(t*2.4))});
+  box(g,3.4,.3,1.6,'white',.2,.15,0);
+  for(const[x,z,r]of[[-1.75,.7,.62]]){const w=new T.Group();w.position.set(x,.95,z);g.add(w);const q=cyl(w,r,r,.22,'gold');q.rotation.x=Math.PI/2;for(let i=0;i<5;i++){const h=cyl(w,.13,.13,.26,'plum',Math.sin(i*1.257)*.36,Math.cos(i*1.257)*.36,0,12);h.rotation.x=Math.PI/2}anim.push(t=>w.rotation.z=-t*.8)}},
+ g=>{ // nine windows, nine roles
+  box(g,3,4.9,2.4,'white',0,2.45,0);box(g,3.3,.25,2.7,'plum',0,5,0);box(g,1,.5,.9,'pink',.6,5.35,-.2);
+  const w=['gold','pink','teal','orange','plum','gold','teal','pink','orange'];w.forEach((c,i)=>{const x=(i%3-1)*.88,y=4.2-(i/3|0)*1.05;const m=box(g,.62,.74,.1,c,x,y,1.22);box(g,.76,.08,.24,'plum',x,y-.42,1.26);anim.push(t=>m.position.z=1.22+Math.max(0,Math.sin(t*1.2-i*.7))*.12)});
+  box(g,.95,1.05,.12,'plum',0,.53,1.22);box(g,1.6,.12,.7,'pink',0,1.2,1.45);
+  for(let i=0;i<9;i++)box(g,.62,.74,.08,'plum',(i%3-1)*.88,4.2-(i/3|0)*1.05,-1.21)},
+ g=>{ // old works, new crane
+  box(g,3.4,1.9,2.2,'brick',-.4,.95,0);for(let i=0;i<3;i++)prism(g,[[0,0],[1.13,0],[0,.8]],2.2,i==2?'gold':'plum',-2.1+i*1.13,1.9,0);
+  for(let i=0;i<3;i++)box(g,.62,.85,.08,'mint',-1.5+i*1.05,1.05,1.12);for(let i=0;i<5;i++)cyl(g,.13-i*.015,.145-i*.015,.95,i%2?'white':'pink',-1.6,.48+i*.95,-1.3,12);
+  for(const[y,q]of[[3.5,.5],[2.75,-.5]]){const d=add(g,new T.SphereGeometry(.42,20,10,0,7,0,1.1),'white',-1.6+q*.55,y,-1.1);d.rotation.x=Math.PI/2}
+  for(let i=0;i<2;i++){const o=add(g,new T.TorusGeometry(.5,.04,8,40),'white',-1.6,4.8,-1.3);o.castShadow=false;anim.push(t=>{const k=(t*.4+i/2)%1;o.scale.setScalar(.3+k*1.3);o.visible=k<.92})}
+  const k=new T.Group();k.position.set(1.95,0,-.3);g.add(k);box(k,.3,4.4,.3,'gold',0,2.2,0);const j=new T.Group();j.position.y=4.3;k.add(j);box(j,3.4,.2,.24,'gold',-1,0,0);box(j,.5,.45,.45,'plum',.75,-.1,0);
+  rod(j,[-1.9,0,0],[-1.9,-1,0],.03,'plum');box(j,.75,.6,.75,'white',-1.9,-1.25,0);anim.push(t=>j.rotation.y=Math.sin(t*.5)*.45)}];
+
+build.splice(1,0,build.pop()); // Flex stands next to Logiic
+const pulses=[];
+build.forEach((f,i)=>{const a=i/N*Math.PI*2,g=new T.Group();g.position.set(Math.sin(a)*R,0,Math.cos(a)*R);g.rotation.y=a;isle.add(g);
+ cyl(g,2.75,2.75,.12,i%2?'gold':'mint',0,.04,0,48).castShadow=false;f(g);g.traverse(o=>o.userData.i=i);plots.push(g);
+ const y=[3.9,4.4,3.9,4,4,4.5,5][i],e=new T.Vector3(Math.sin(a)*(R-(i==0?1.5:i==1?.3:0)),y,Math.cos(a)*(R-(i==0?1.5:i==1?.3:0))),s=new T.Vector3(Math.sin(a)*1.5,7.25,Math.cos(a)*1.5),m=s.clone().add(e).multiplyScalar(.5);m.y-=1.1;
+ const c=new T.QuadraticBezierCurve3(s,m,e);const w=add(isle,new T.TubeGeometry(c,24,.045,6),'plum');w.castShadow=false;
+ const p=add(isle,new T.SphereGeometry(.17,14,10),'pink');p.castShadow=false;pulses.push([p,c,i])});
+
+// Trees between plots
+for(let i=0;i<N;i++)for(const[r,o,k]of[[10.6,.5,1],[9.7,.44,.75],[5.9,.5,.8],[10.4,.58,.7]]){const a=(i+o)/N*Math.PI*2,x=Math.sin(a)*r,z=Math.cos(a)*r;cyl(isle,.09*k,.12*k,.9*k,'plum',x,.45*k,z,8);
+ add(isle,new T.IcosahedronGeometry(.62*k,1),(i+(r|0))%3?'#2fae72':'orange',x,1.25*k,z)}
+const clouds=[[-9,9.6,-7,1.1],[10,8.6,-4,.9],[3,11,-10,1.3]].map(([x,y,z,k])=>{const g=new T.Group();g.position.set(x,y,z);g.scale.setScalar(k);scene.add(g);for(const[a,b,r]of[[0,0,.9],[.95,-.15,.65],[-1,-.2,.6]]){const m=add(g,new T.SphereGeometry(r,20,14),'white',a,b,0);m.scale.y=.7;m.receiveShadow=false;m.castShadow=false}return g});
+
+// Labels
+const tags=names.map((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>go(i);tagBox.append(b);return b});
+const go=i=>{const s=secs[i+1];scrollTo({top:s.getBoundingClientRect().top+scrollY+(s.offsetHeight-innerHeight)/2,behavior:still?'auto':'smooth'})};
+
+let W=1,H=1,mob=false,f=0,spin=.35,drag=null,near=true,last=0,dirty=true;
+const size=()=>{W=stage.clientWidth;H=stage.clientHeight;mob=W<=760;ren.setSize(W,H,false);cam.aspect=W/H;dirty=true};
+const roz=new ResizeObserver(size);roz.observe(stage);size();
+const visIO=new IntersectionObserver(e=>near=e[0].isIntersecting);visIO.observe(tour);
+const ease=x=>{x=Math.min(1,Math.max(0,(x-.18)/.64));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+const goal=()=>{const mid=scrollY+innerHeight/2,o=tour.getBoundingClientRect().top+scrollY,c=secs.map(s=>o+s.offsetTop+s.offsetHeight/2);
+ if(mid<=c[0])return 0;for(let i=1;i<c.length;i++)if(mid<c[i])return i-1+ease((mid-c[i-1])/(c[i]-c[i-1]));return N};
+const v=new T.Vector3();
+const frame=now=>{requestAnimationFrame(frame);if(!near||document.hidden)return;
+ const dt=Math.min(.05,(now-last)/1000||0);last=now;const g=goal();
+ if(still){if(!dirty&&g===f)return;f=g}else f+=(g-f)*(1-Math.exp(-dt*7));dirty=false;
+ const h=Math.max(0,1-f),t=still?1:now/1000;
+ if(!drag&&!still)spin+=dt*.06;spin=Math.atan2(Math.sin(spin),Math.cos(spin));
+ isle.rotation.y=-Math.max(0,f-1)/N*Math.PI*2+spin*(f<1?h:0)+(f>=1?swing:swing*(1-h));
+ if(!drag)swing*=Math.exp(-dt*2);
+ const wide=mob?Math.max(1,.78/cam.aspect):Math.max(1,1.35/cam.aspect),D=mix(mob?25*wide:24,(mob?64:47)*Math.min(wide,1.7),h);
+ cam.position.set(0,mix(mob?8.5:7,mob?31:25,h),D);const L=mix(6.5,0,h);cam.lookAt(0,mix(2.2,1.6,h),L);
+ const ox=mob?0:mix(.2,.17,h)*W,oy=mob?mix(-.23,.24,h)*H:mix(0,.03,h)*H;cam.setViewOffset(W,H,-ox,-oy,W,H);
+ anim.forEach(a=>a(t));pulses.forEach(([p,c,i])=>c.getPoint((t*.3+i*.37)%1,p.position));clouds.forEach((c,i)=>c.position.x+=still?0:Math.sin(t*.2+i)*dt*.25);
+ ren.render(scene,cam);
+ const on=h>.6;tagBox.style.visibility=on?'visible':'hidden';
+ if(on){const used=[];plots.map((p,i)=>{v.set(0,tops[i]+1,0);p.localToWorld(v);const z=v.z;v.project(cam);return{i,z,x:(v.x+1)/2*W,y:(1-v.y)/2*H}}).sort((a,b)=>b.z-a.z).forEach(o=>{const b=tags[o.i],w=b.offsetWidth,q=b.offsetHeight,x=o.x-w/2,y=o.y-q;
+  const min=!mob&&W<1100?W*.38:4;const ok=o.z>-6&&x>min&&x+w<W-4&&!used.some(u=>x<u[0]+u[2]+6&&x+w+6>u[0]&&y<u[1]+q+6&&y+q+6>u[1]);
+  b.style.visibility=ok?'inherit':'hidden';if(ok){used.push([x,y,w]);b.style.transform=`translate(${x}px,${y}px)`}})}
+};
+let swing=0;
+tour.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('a,button,article'))return;drag={x:e.clientX,y:e.clientY,l:e.clientX,m:0}});
+addEventListener('pointermove',e=>{if(!drag)return;const d=(e.clientX-drag.l)*.007;drag.l=e.clientX;drag.m=Math.max(drag.m,Math.hypot(e.clientX-drag.x,e.clientY-drag.y));if(drag.m>5)tour.classList.add('drag');if(f<.5)spin+=d;else swing=Math.max(-1,Math.min(1,swing+d));dirty=true});
+const ray=new T.Raycaster();
+addEventListener('pointerup',e=>{if(!drag)return;const m=drag.m;drag=null;tour.classList.remove('drag');if(m>6)return;
+ const r=stage.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/W*2-1,1-(e.clientY-r.top)/H*2),cam);
+ const k=ray.intersectObjects(plots,true)[0];if(k)go(k.object.userData.i)});
+addEventListener('pointercancel',()=>{drag=null;tour.classList.remove('drag')});
+requestAnimationFrame(frame);
+}catch(e){console.error(e);document.getElementById('hint').textContent='This browser can’t show the 3D town. Every project is listed below.'}
+</script>
+</body>
+</html>
